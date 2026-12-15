@@ -20,8 +20,12 @@ MAX_CHARACTERS = 160
 
 
 def compose_message() -> str:
-    """Return the single fridge text, checked against the gate."""
-    message = FRIDGE_TEXT.strip()
+    """Return the single fridge text, checked against the gate.
+
+    The gate counts characters, not bytes, so the em dash in the
+    timestamp is one character of the 160 allowed.
+    """
+    message = " ".join(FRIDGE_TEXT.split())
     if not message:
         raise ValueError("fridge text must not be empty")
     if len(message) > MAX_CHARACTERS:
